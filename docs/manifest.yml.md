@@ -13,13 +13,13 @@ for finding files of names:
 - `signature-author.p7`: signature of the author
 - `signature-XXX.p7`: signature of distributors
 
-If these files are found, it is used by redpesk OS application framework to setup
+If these files are found, they are used by redpesk OS application framework to setup
 the installed RPM.
 
 ## The manifest file
 
-The file `.rpconfig/manifest.yml` is a YAML file describing for the framework
-important data of the installed RPM.
+The file `.rpconfig/manifest.yml` is a YAML file describing important
+framework related data for the installed RPM.
 
 Here is an example of manifest file:
 
@@ -51,13 +51,13 @@ The manifest is made of two parts:
 - the global part: defines features globally
 - the targets part: defines the targets one by one
 
-The global part MUST have the following fields:
+The global part MUST include the following fields:
 
 - rp-manifest
 - id
 - version
 
-The global part MAY have the following fields:
+The global part MAY include the following fields:
 
 - description
 - author
@@ -66,7 +66,7 @@ The global part MAY have the following fields:
 - required-permission
 - provided-binding
 
-The target part MUST have the following fields:
+The target part MUST include the following fields:
 
 - target
 - content
@@ -85,7 +85,7 @@ it must be set to the value `1`.
 The attribute *id* is mandatory.
 
 Values for *id* are any non empty string containing only latin letters,
-Arabic digits, and the three characters '.' (dot), '-' (dash) and
+arabic digits, and the three characters '.' (dot), '-' (dash) and
 '\_' (underscore).
 
 ### version
@@ -93,7 +93,7 @@ Arabic digits, and the three characters '.' (dot), '-' (dash) and
 The attribute *version* is mandatory.
 
 Values for *version* are any non empty string containing only latin letters,
-Arabic digits, and the three characters '.' (dot), '-' (dash) and
+arabic digits, and the three characters '.' (dot), '-' (dash) and
 '\_' (underscore).
 
 Version values are dot separated fields MAJOR.MINOR.REVISION.
@@ -118,7 +118,7 @@ file-properties:
     value: executable
 ```
 
-The name is the relative path of the file whose property
+The name is the relative path to the file whose property
 must be set, even when an absolute path is given. This means the
 example above applies to the files `/usr/redpesk/<id>/usr/bin/xxx`.
 
@@ -136,7 +136,7 @@ The value must be one of:
 
 ### provided-binding
 
-This feature allows to export a binding to other binders/applications.
+This feature allows exporting a binding to other binders/applications.
 The binding whose relative path is given as value is exported to
 other binders under the given name.
 
@@ -148,14 +148,14 @@ provided-binding:
      value: export/binding-gps.so
 ```
 
-The value must contain the path of the exported binding.
+The value must contain the path to the exported binding.
 
 The exported binding must be set public using the `file-properties`
  setting (see above) otherwise it can not be used by other applications.
 
 ### required-permission
 
-Dictionary of the permissions required globally, meaning by each target.
+Dictionary of the permissions required globally, that is by each target.
 
 Example:
 
@@ -202,13 +202,13 @@ to which the files are exported.
 
 Targets are startable units of the package.
 
-More than one target can be given.
+More than one target can be included.
 
-If a target is given, at least one must be of id **main**.
+If targets are included, at least one must have the id **main**.
 
 ### target
 
-Identifier of the target. Mandatory.
+Identifier of the target, mandatory.
 
 At least one target must be named **main**.
 
@@ -217,7 +217,7 @@ At least one target must be named **main**.
 The attribute *content* is mandatory and must designate a file
 (subject to localization) with its mandatory attributes *src* and *type*.
 
-The content designed depends on its type. See [the known types][known-content].
+The designated file content depends on its type. See [the known types][known-content].
 
 ### icon
 
@@ -253,7 +253,7 @@ required-config:
 
 ### required-api
 
-List of the api required by the target.
+List of the APIs required by the target.
 
 Example:
 
@@ -267,27 +267,27 @@ required-api:
 
 The name is the name of the required API.
 
-The value describes how to connect to the required api.
+The value describes how to connect to the required API.
 It is either:
 
 - auto:
-  The framework set automatically the kind of
+  The framework automatically sets the type of
   the connection to the API
 
 - ws:
-  The framework connect using internal websockets
+  The framework connects using internal websockets
 
 - dbus: [OBSOLETE, shouldn't be used currently]
-  The framework connect using internal dbus
+  The framework connects using internal D-Bus
 
 - tcp:
   In that case, the name is the URI to access the service.
   The framework connect using a URI of type
-   HOST:PORT/API
-  API gives the name of the imported api.
+   host:port/api
+  api gives the name of the imported API.
 
 - cloud: [PROPOSAL - NOT IMPLEMENTED]
-  The framework connect externally using websock.
+  The framework connects externally using websock.
   In that case, the name includes data to access the service.
   Example: `<param name="log:https://oic@agl.iot.bzh/cloud/log" value="cloud" />`
 
@@ -305,14 +305,14 @@ required-binding:
      value: extern
 ```
 
-The name or the path of the required BINDING.
+The name of or the path to the required BINDING.
 
 The value describes how to connect to the required binding.
 It is either:
 
 - local:
   The binding is a local shared object.
-  In that case, the name is the relative path of the
+  In that case, the name is the relative path to the
   shared object to be loaded.
 
 - extern:
@@ -336,7 +336,7 @@ provided-api:
     value: auto
 ```
 
-The name give the name of the api that is exported.
+The name attribute gives the name of the API that is exported.
 
 The value is one of the following values:
 
@@ -344,30 +344,30 @@ The value is one of the following values:
   export the api using UNIX websocket
 
 - dbus: [EXPERIMENTAL]
-  export the API using dbus
+  export the API using D-Bus
 
 - auto:
-  export the api using the default method(s).
+  export the API using the default method(s).
 
 - tcp:
   In that case, the name is the URI used for exposing the service.
   The URI is of type
-   HOST:PORT/API
-  API gives the name of the exported api.
+   host:port/api
+  api gives the name of the exported API.
 
 ### required-permission
 
-This attribute is the same than the global one but allows to require
-specific permissions for specific target.
+This attribute is the same than the global one but allows requiring
+specific permissions for specific targets.
 
 ### required-systemd
 
 These settings establish a requirement of the application to
 systemd's units (socket, target, service, mount, ...).
 
-It enforce the application to start after the listed dependencies.
+It enforces the application to start after the listed dependencies.
 
-The setting lists the required units. For each 2 fields
+The setting lists the required units. For each unit, 2 fields
 are required:
 
 - `unit`: the name of the required unit with its extension

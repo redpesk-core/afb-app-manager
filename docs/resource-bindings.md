@@ -1,5 +1,4 @@
-Resource bindings
-=================
+# Resource bindings
 
 Some bindings are like libraries for programs and
 are not doing anything by themselves but are needing
@@ -47,7 +46,7 @@ publicly using the file-properties section.
 Such provided bindings can be imported by applications
 by requiring it in the manifest. This is achieved by
 adding `required-binding` to the target that requires it,
-as on the below example:
+as in the below example:
 
 ```yaml
 targets:
@@ -60,7 +59,7 @@ targets:
         value: extern
 ```
 
-On that example, the service imports the binding exported
+In that example, the service imports the binding exported
 as extra.
 
 A resource binding with no further configuration than shown
@@ -82,9 +81,9 @@ This is done in two steps:
 - in that config file, tell the binding what is its configuration
 
 Since version 12.2.4, the framework allows to tell
-what configuration files are to required to be loaded.
+what configuration files need to be loaded.
 This is done using `required-config` at target level,
-as on the below example:
+as in the below example:
 
 ```yaml
 targets:
@@ -100,7 +99,7 @@ targets:
       - etc/config-extra-extra.yml
 ```
 
-On that example, the service requires to load 2 configurations.
+In that example, the service requires to load two configurations.
 
 When more that one configuration is given, the configuration are
 merged together to form the final configuration.
@@ -132,11 +131,11 @@ as below:
 Here caution has to be taken because two kinds of bindings exist:
 
 - when the binding dynamically creates APIs without using [afb_binding_t][1]
-  static description and when the API name depends of the configuration,
-  in that case, the API name is the basename of the binding library must
+  static description and when the API name depends of the configuration.
+  In that case the API name is the basename of the binding library and must
   be used (example: if the binding is `lib/hello.so` then the API is `hello.so`).
 
-- In other cases, this is the usual API name;
+- In other cases, this is the usual API name.
 
 
 

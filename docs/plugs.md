@@ -1,7 +1,7 @@
 # Using plugs within redpesk framework
 
-Redpesk framework installs applications which it manages in
-separate directories and isolates them from each other
+redpesk framework installs applications which it manages in
+separate directories and isolates from each other
 using Linux security modules like Smack or SELinux.
 
 The plug mechanism allows an application to export parts
@@ -13,7 +13,7 @@ and how to use it.
 
 ## Plugins use case
 
-The main use case, but not the only one, is plugins.
+The main use cases, but not the only one, are plugins.
 
 A plugin is a piece of data and/or code used to add features
 to some other component.
@@ -21,7 +21,7 @@ In other words, a plugin is an extension mechanism
 that allows the addition of features to an application.
 
 In the history of redpesk framework, the need emerged
-for the CAN (Controller Area Network) implementation. Redpesk provides an
+for the CAN (Controller Area Network) implementation. redpesk provides an
 application dedicated to handling the CAN bus for its clients.
 It wraps control of the bus within a single point and
 provides a high level API.
@@ -42,9 +42,9 @@ the equipment are installed independently afterwards.
 
 Since canbus-binding 2.0.3, the application CAN bus
 installed in the directory `/usr/redpesk/canbus-binding`
-has a directory for plugging plugins which
+has a directory for adding plugins which
 is `/usr/redpesk/canbus-binding/plugins`. On startup, the
-application canbus-binding 2 scans recursively the contents
+application canbus-binding 2 scans recursively the content
 of the directories:
 
 - `${AFB_ROOTDIR}/etc`
@@ -52,11 +52,11 @@ of the directories:
 - `${CANBUS_PLUGINS_PATH}`
 
 It loads every file with `.json` or `.so` as an extension,
-presuming them to be configuration and extension.
+presuming them to be either configuration or extension files.
 Items deemed compatible with canbus-binding are then activated
 and made available to clients of the canbus-binding application.
 
-## How plugs work?
+## How do plugs work?
 
 The plug mechanism creates a symbolic link to an exported
 directory in a directory.
@@ -131,7 +131,7 @@ must have the permission
 2. An application can export only one directory to another application
 3. An application can export the same directory to many applications
 4. An application can export more than a single directory
-5. The contents of the directory is recursively made available to import
+5. The content of the directory is recursively made available to import
    applications
 6. An import application must have the directory `/redpesk/<importid>/plugins`
 
@@ -153,9 +153,3 @@ plugs:
      value: canbus-binding
 ```
 
-## History
-
-- 2023-12-18, Louis-Baptiste Sobolewski & Frances Thompson, proofreading
-
-- 2023-12-15, José Bollo, Creation for version afb-app-manager 12.2.2 and
-  sec-lsm-manager 2.6.1

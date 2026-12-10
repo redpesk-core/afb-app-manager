@@ -1,6 +1,6 @@
 # Installer protocol
 
-This document describes the protocol used by the daemon **afmpkg-installerd**.
+This paragraph describes the protocol used by the daemon **afmpkg-installerd**.
 
 The two main clients of the protocol are:
 
@@ -14,7 +14,7 @@ The daemon **afmpkg-installerd** handles it with the concept of transaction.
 So installation can take places
 
 The protocol specifies that only one request is served by **afmpkg-installerd**.
-So the client connects, put an order, wait the answer and disconnect.
+So the client connects, puts an order, waits for the answer and disconnects.
 
 So the connection can be summarized by the below synopsis:
 
@@ -28,9 +28,9 @@ The protocol is made of lines of text.
 At any time, on any line, if **afmpkg-installerd** detects a protocol error, it sends
 an error reply and closes the connection.
 
-There is two kinds of requests:
+There are two kinds of requests:
 
-- the package request that request to install or remove packages
+- the package request that requests to install or remove packages
 - the status request that gets the final status of a transaction
 
 ```
@@ -93,7 +93,7 @@ TRANSID-LINE  ::= 'TRANSID' SP ID EOL
 
 ## STATUS-REQUEST
 
-A STATUS-REQUEST is made of exctly one status line.
+A STATUS-REQUEST is made of exactly one status line.
 
 ```
 STATUS-REQUEST ::= 'STATUS' SP TRANSID EOL

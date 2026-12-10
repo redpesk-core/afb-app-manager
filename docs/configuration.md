@@ -3,19 +3,19 @@
 ## Brief overview
 
 The integration of the framework with systemd
-mainly consists of creating the systemd unit
+mainly consists in creating the systemd unit
 files corresponding to the need and requirements
 of the installed packages.
 
-This configuration file named `afm-unit.conf` installed
-on the system with the path `/etc/afm/afm-unit.conf`
+This configuration file named `afm-unit.conf`, installed
+on the system with the path `/etc/afm/afm-unit.conf`,
 describes how to generate all units from the *config.xml*
 configuration files of packages.
 The description uses an extended version of the templating
 formalism of [mustache](http://mustache.github.io/) to describes all the units.
 
-Let present how it works using the following diagram that
-describes graphically the workflow of creating the unit
+Let's present how it works using the following diagram that
+describes graphically the workflow for creating the unit
 files for systemd `afm-unit.conf` from the configuration
 file of the package `config.xml`:
 
@@ -33,7 +33,7 @@ the rules of [mustache](http://mustache.github.io/) and with all its available
 extensions:
 
 - use of colon (:) for explicit substitution
-- test of values with = or =!
+- test values with = or =!
 
 In a third step, the result of instantiating `afm-unit.conf`
 for the package is split in units.
@@ -47,11 +47,11 @@ The directives are:
 
 - %begin systemd-unit
 
-  Begins of a systemd produced unit
+  Begins a systemd produced unit
 
 - %end systemd-unit
 
-  Ends of a systemd produced unit
+  Ends a systemd produced unit
 
 - %systemd-unit user
 
@@ -63,25 +63,25 @@ The directives are:
 
 - %systemd-unit service NAME
 
-  Tells that the current systemd unit is
-  is a service and give its name
+  Tells that the current systemd unit
+  is a service and gives its name
 
   The extension is automatically computed from the type
   and must not be set in the name.
 
 - %systemd-unit socket NAME
 
-  Tells that the current systemd unit is
-  is a socket and give its name
+  Tells that the current systemd unit
+  is a socket and give its name.
 
   The extension is automatically computed from the type
   and must not be set in the name.
 
 - %systemd-unit wanted-by NAME
 
-  Tells to install a link to the unit in the wants of NAME
+  Tells to install a link to the unit in the wants of NAME.
 
-Then the computed units are then written to the filesystem
+Then the computed units are written to the filesystem
 and inserted in systemd.
 
 The generated unit files will contain variables for internal
@@ -95,7 +95,7 @@ These variables will be returned by the
 framework as the details of an application (see **afm-util detail ...**).
 
 Variables starting with `X-AFM--` are private to the framework.
-By example, the variable  `X-AFM--http-port` is used to
+For example, the variable  `X-AFM--http-port` is used to
 record the allocated port for applications.
 
 ## Generation of afm-unit.conf

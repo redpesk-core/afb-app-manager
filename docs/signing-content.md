@@ -2,11 +2,11 @@
 
 ## signing the content and signed content
 
-The tool **afm-signed-digest** allows to:
+The tool **afm-signed-digest** allows:
 
-- make a signature (author or distributor)
-- check a signature
-- check all the signature and report allowed domains
+- making a signature (author or distributor)
+- checking a signature
+- checking all the signatures and reporting allowed domains
 
 The tool **afm-check-signature** reads a signature
 file and if validated by a trusted certificates,
@@ -38,7 +38,7 @@ The content hash can be checked using the command:
 ```
 
 An authority can sign the hash using the PKCS.7
-tools provoded by gnutls or openssl.
+tools provided by gnutls or openssl.
 
 ```sh
   certtool --infile CONTENT.HASH \
@@ -49,13 +49,13 @@ tools provoded by gnutls or openssl.
 	   --load-privkey keys/end.key.pem
 ```
 
-The signed content can be shown as below
+The signed content can be shown as below:
 
 ```sh
  |certtool --p7-info --p7-show-data --infile CONTENT.SIGN.p7
 ```
 
-It can be verified as below
+It can be verified as below:
 
 ```sh
   certtool --p7-info --p7-show-data --infile CONTENT.SIGN.p7 |
@@ -63,7 +63,7 @@ It can be verified as below
 ```
 
 Coming from the widget digsig specifications, the mechanism to sign
-the content is performed by the author and optionnaly by distributors.
+the content is performed by the author and optionally by distributors.
 
 The content of the signatures differs:
 
@@ -73,7 +73,7 @@ The content of the signatures differs:
 
 Name of author signature: author-signature.p7
 
-Name of distributor signatures: signatureN.p7 (N is a number not led with zero)
+Name of distributor signatures: signatureN.p7 (N is a number not prefixed with zero)
 
 The above method has the drawback that it does not allow to package
 neither empty directories nor symbolic links.
@@ -83,11 +83,11 @@ the installer putting it accordingly to the configuration.
 The new behaviour must be checked for seeing if some attributes have to
 be signed.
 
-Also, accordingly to RPM framework, the list of installed file
+Also, according to RPM framework, the list of installed files
 could be deduced from RPM itself.
 
 To address the specific issues, the simplest way is to allow addition
-of files describing extra features. This files are then signed.
+of files describing extra features. These files are then signed.
 
 Author signature:
 
@@ -153,8 +153,8 @@ platform.
 
 The issue here is that the chain of trust must be fully
 available to be validated. The simplest way of doing it
-is to include in the PEM certificate used for signing
-that chain of trust. Otherwise, the intermediate CA
+is to include the chain of trust in the PEM certificate
+used for signing. Otherwise, the intermediate CA
 have to be provisioned.
 
 Once chain of trust and content validated, the question

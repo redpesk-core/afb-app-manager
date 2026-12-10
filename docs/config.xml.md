@@ -17,10 +17,10 @@ to the framework:
 - the permissions linked to the application
 - the services and dependencies of the application
 
-The file MUST be at the root of the package and MUST be case sensitively name
+The file MUST be at the root of the package and MUST be case sensitively named
 ***config.xml***.
 
-The file **config.xml** is a XML file described by the document
+The file **config.xml** is an XML file described by the document
 [widgets].
 
 Here is the example of the config file for the QML application SmartHome.
@@ -73,7 +73,7 @@ arabic digits, and the three characters '.' (dot), '-' (dash) and
 '\_' (underscore).
 
 Version values are dot separated fields MAJOR.MINOR.REVISION.
-Such version would preferably follow guidelines of
+Such values should preferably follow guidelines of
 [semantic versioning][semantic-version].
 
 ### The element content
@@ -81,7 +81,7 @@ Such version would preferably follow guidelines of
 The element *content* is mandatory (for version 2.x, blowfish) and must designate a file
 (subject to localization) with its attribute *src*.
 
-The content designed depends on its type. See below for the known types.
+The designated file content depends on its type. See below for the known types.
 
 ### The element icon
 
@@ -106,9 +106,9 @@ only one application.
 In the present case, we expect to describe more than just an application.
 For example, a publisher could provide a package containing a service,
 an application for tuning that service, an application that
-leverage the service.
+leverages the service.
 Here, the term of service means a background application that
-runs without IHM and whose public api can be accessed by other
+runs without IHM and whose public API can be accessed by other
 applications.
 
 So the features are used to describe each of the possible
@@ -118,9 +118,9 @@ is called the "main" unit.
 
 ### required-api: feature name="urn:AGL:widget:required-api"
 
-List of the api required by the package.
+List of the APIs required by the package.
 
-Each required api must be explicit using a `<param>` entry.
+Each required API must be explicit using a `<param>` entry.
 
 Example:
 
@@ -132,7 +132,7 @@ Example:
 </feature>
 ```
 
-This will be *virtually* translated for mustaches to the JSON
+This will be *virtually* translated for mustaches to the JSON:
 
 ```json
 "required-api": [
@@ -145,33 +145,33 @@ This will be *virtually* translated for mustaches to the JSON
 
 OPTIONAL
 
-Declares the name of the unit requiring the listed apis.
+Declares the name of the unit requiring the listed APIs.
 Only one instance of the param "#target" is allowed.
-When there is not instance of this param, it behave as if
+When there is no instance of this param, it behaves as if
 the target main was specified.
 
 #### required-api: param name=[required api name]
 
 The name is the name of the required API.
 
-The value describes how to connect to the required api.
+The value describes how to connect to the required API.
 It is either:
 
 - auto:
-  The framework set automatically the kind of
+  The framework automatically sets the type of
   the connection to the API
 
 - ws:
-  The framework connect using internal websockets
+  The framework connects using internal websockets
 
 - dbus: [OBSOLETE, shouldn't be used currently]
-  The framework connect using internal dbus
+  The framework connects using internal D-Bus
 
 - tcp:
   In that case, the name is the URI to access the service.
   The framework connect using a URI of type
-   HOST:PORT/API
-  API gives the name of the imported api.
+   host:port/api
+  api gives the name of the imported API.
 
 - cloud: [PROPOSAL - NOT IMPLEMENTED]
   The framework connect externally using websock.
@@ -199,7 +199,7 @@ Example:
 </feature>
 ```
 
-This will be *virtually* translated for mustaches to the JSON
+This will be *virtually* translated for mustaches to the JSON:
 
 ```json
 "required-binding": [
@@ -217,7 +217,7 @@ It is either:
 
 - local:
   The binding is a local shared object.
-  In that case, the name is the relative path of the
+  In that case, the name is the relative path to the
   shared object to be loaded.
 
 - extern:
@@ -226,7 +226,7 @@ It is either:
 
 ### provided-binding: feature name="urn:AGL:widget:provided-binding"
 
-This feature allows to export a binding to other binders.
+This feature allows exporting a binding to other binders.
 The bindings whose relative name is given as value is exported to
 other binders under the given name.
 
@@ -240,7 +240,7 @@ Example:
 </feature>
 ```
 
-This will be *virtually* translated for mustaches to the JSON
+This will be *virtually* translated for mustaches to the JSON:
 
 ```json
 "provided-binding": [
@@ -270,7 +270,7 @@ Example:
   </feature>
 ```
 
-This will be *virtually* translated for mustaches to the JSON
+This will be *virtually* translated for mustaches to the JSON:
 
 ```json
 "required-permission":{
@@ -291,7 +291,7 @@ OPTIONAL
 
 Declares the name of the unit requiring the listed permissions.
 Only one instance of the param "#target" is allowed.
-When there is not instance of this param, it behave as if
+When there is no instance of this param, it behaves as if
 the target main was specified.
 
 #### required-permission: param name=[required permission name]
@@ -320,7 +320,7 @@ Example:
   </feature>
 ```
 
-This will be *virtually* translated for mustaches to the JSON
+This will be *virtually* translated for mustaches to the JSON:
 
 ```json
     {
@@ -351,11 +351,11 @@ The value can't be "main".
 
 REQUIRED
 
-The mimetype of the provided unit.
+The MIME type of the provided unit.
 
 #### provided-unit: param name="content.src"
 
-A path to the source
+A path to the source.
 
 #### other parameters
 
@@ -369,7 +369,7 @@ can also be set using the params if needed.
 
 ### provided-api: feature name="urn:AGL:widget:provided-api"
 
-Use this feature for exporting one or more API of a unit
+Use this feature for exporting one or more APIs of a unit
 to other packages of the platform.
 
 This feature is an important feature of the framework.
@@ -384,7 +384,7 @@ Example:
   </feature>
 ```
 
-This will be *virtually* translated for mustaches to the JSON
+This will be *virtually* translated for mustaches to the JSON:
 
 ```json
       "provided-api":[
@@ -403,36 +403,36 @@ This will be *virtually* translated for mustaches to the JSON
 
 OPTIONAL
 
-Declares the name of the unit exporting the listed apis.
+Declares the name of the unit exporting the listed APIs.
 Only one instance of the param "#target" is allowed.
-When there is not instance of this param, it behave as if
+When there is no instance of this param, it behaves as if
 the target main was specified.
 
 #### provided-api: param name=[name of exported api]
 
-The name give the name of the api that is exported.
+The name parameter gives the name of the API that is exported.
 
 The value is one of the following values:
 
 - ws:
-  export the api using UNIX websocket
+  export the API using UNIX websocket.
 
 - dbus: [OBSOLETE, shouldn't be used currently]
-  export the API using dbus
+  export the API using D-Bus.
 
 - auto:
-  export the api using the default method(s).
+  export the API using the default method(s).
 
 - tcp:
   In that case, the name is the URI used for exposing the service.
   The URI is of type
-   HOST:PORT/API
-  API gives the name of the exported api.
+   host:port/api
+  api gives the name of the exported API.
 
 ### file-properties: feature name="urn:AGL:widget:file-properties"
 
 Use this feature for setting properties to files of the package.
-At this time, this feature only allows to set executable flag
+At this time, this feature only allows setting an executable flag
 for making companion program executable explicitly.
 
 Example:
@@ -446,7 +446,7 @@ Example:
 
 #### file-properties: param name="path"
 
-The name is the relative path of the file whose property
+The name is the relative path to the file whose property
 must be set.
 
 The value must be "executable" to make the file executable.

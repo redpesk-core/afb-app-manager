@@ -1,10 +1,10 @@
 # Migration from wgtpkg to afmpkg
 
 The widget standard is now obsolete and the way it is
-integration within DNF/RPM is not using zip package file.
+integrated within DNF/RPM is not using a zip package file.
 
-the new packaging doesn't rely any more on the configuration
-file `config.xml` but exploit files of directory `.rpconfig`.
+The new packaging doesn't rely anymore on the configuration
+file `config.xml` but exploits files of directory `.rpconfig`.
 
 These files are:
 

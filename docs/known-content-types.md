@@ -7,15 +7,15 @@ how to create systemd units for packages.
 Known types for the type of content are:
 
 - ***application/vnd.redpesk.native***
-  repesk compatible native,
-  content.src designates the relative path of the binary.
+  redpesk compatible native,
+  content.src designates the relative path to the binary.
 
 - ***application/vnd.redpesk.service***:
-  repesk service, content.src is not used but must exist.
+  redpesk service, content.src is not used but must exist.
 
 - ***application/x-executable***:
   Native application,
-  content.src designates the relative path of the binary.
+  content.src designates the relative path to the binary.
   For such application, only security setup is made.
 
 - ***application/vnd.redpesk.resource***:
@@ -24,7 +24,7 @@ Known types for the type of content are:
 
 - ***application/vnd.redpesk.httpd***:
   HTTP server only,
-  content.src must exist but is not used
+  content.src is not used but must exist.
 
 - ***application/vnd.agl.native***
   LEGACY, synonym of *application/vnd.redpesk.native*
