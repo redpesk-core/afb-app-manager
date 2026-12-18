@@ -1,8 +1,8 @@
 # Resource bindings
 
 Some bindings are like libraries for programs and
-are not doing anything by themselves but are needing
-some extra elements like a configuration.
+don't do anything by themselves and need some
+extra elements, like a configuration, to run.
 
 A typical example is the MODBUS binding. That binding
 requires a configuration file describing connected
@@ -20,9 +20,9 @@ the recommended solution(s) to solve the problem.
 ## Basic usage of a resource bindings
 
 The resource bindings are bindings that are exported
-to third parties. It is in the framework since 2018.
-To achieve it the manifest file must include the
-`provided-binding` declaration, as on the example:
+to third parties. To achieve this the manifest file
+must include the `provided-binding` declaration,
+like in this example:
 
 ```yaml
 targets:
@@ -38,7 +38,7 @@ file-properties:
      value: public
 ```
 
-On that example, the resource binding `lib/extra-binding.so`
+In this example, the resource binding `lib/extra-binding.so`
 (a shared library) is exported under the name `extra`.
 Note well that the provided binding must be exported
 publicly using the file-properties section.
@@ -59,7 +59,7 @@ targets:
         value: extern
 ```
 
-In that example, the service imports the binding exported
+In this example, the service imports the binding exported
 as extra.
 
 A resource binding with no further configuration than shown
@@ -72,15 +72,15 @@ bindings.
 ## Using a resource binding with a config
 
 When a service imports a binding and when that binding
-expect a configuration specific to the service, the
+expects a configuration specific to the service, the
 service must provide a configuration.
 
 This is done in two steps:
 
-- tell through manifest file to use a config file
+- tell to use a config file through manifest file 
 - in that config file, tell the binding what is its configuration
 
-Since version 12.2.4, the framework allows to tell
+Since version 12.2.4, the framework allows telling
 what configuration files need to be loaded.
 This is done using `required-config` at target level,
 as in the below example:
@@ -99,9 +99,9 @@ targets:
       - etc/config-extra-extra.yml
 ```
 
-In that example, the service requires to load two configurations.
+In this example, the service requires to load two configurations.
 
-When more that one configuration is given, the configuration are
+When more that one configuration is given, the configurations are
 merged together to form the final configuration.
 
 Such given configuration are equivalent to giving options on the
@@ -116,7 +116,7 @@ this option:
 ```
 
 So as explained in the manual, the configuration file should look
-as below:
+like below:
 
 ```json
 {
@@ -128,16 +128,13 @@ as below:
 }
 ```
 
-Here caution has to be taken because two kinds of bindings exist:
+Here caution has to be taken because two types of bindings exist:
 
-- when the binding dynamically creates APIs without using [afb_binding_t][1]
+- when the binding dynamically creates APIs without using [afb_binding_t]({% chapter_link afb-binding-c.bindings-version-4-references.types-and-globals#the-type-afb_binding_t %})
   static description and when the API name depends of the configuration.
   In that case the API name is the basename of the binding library and must
   be used (example: if the binding is `lib/hello.so` then the API is `hello.so`).
 
 - In other cases, this is the usual API name.
 
-
-
-[1]: https://docs.redpesk.bzh/docs/en/master/developer-guides/reference-v4/types-and-globals.html#the-type-afb_binding_t
 
